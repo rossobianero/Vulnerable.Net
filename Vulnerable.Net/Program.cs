@@ -3,8 +3,8 @@ using System.IO;
 using System.Text;
 using System.Diagnostics;
 using System.Net.Http;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Security.Cryptography;
+using System.Text.Json;
 using Microsoft.Data.Sqlite;
 using Microsoft.AspNetCore.Builder;
 
@@ -36,7 +36,9 @@ app.MapGet("/weather", async (string zip) => {
     using (var conn = new SqliteConnection($"Data Source={dbFile}")) {
         conn.Open();
         using var cmd = conn.CreateCommand();
-        cmd.CommandText = "INSERT INTO weather (zip, payload) VALUES ('" + zip + "', '" + body.Replace("'","''") + "')";
+        cmd.CommandText = "INSERT INTO weather (zip, payload) VALUES (@zip, @payload)";
+        cmd.Parameters.AddWithValue("@zip", zip);
+        cmd.Parameters.AddWithValue("@payload", body.Replace("'", "''"));
         cmd.ExecuteNonQuery();
     }
     try {
@@ -54,11 +56,8 @@ app.MapPost("/deserialize", async (HttpRequest request) => {
     await request.Body.CopyToAsync(ms);
     ms.Position = 0;
     try {
-#pragma warning disable SYSLIB0011
-        var bf = new BinaryFormatter();
-        var obj = bf.Deserialize(ms);
-#pragma warning restore SYSLIB0011
-        return Results.Ok(new { type = obj?.GetType().FullName ?? "null" });
+        var json = await JsonSerializer.DeserializeAsync<object>(ms);
+        return Results.Ok(new { type = json?.GetType().FullName ?? "null" });
     } catch(Exception ex) { return Results.BadRequest(new { error = ex.Message }); }
 });
 
