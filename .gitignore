@@ -1,0 +1,68 @@
+[Bb]in/
+[Oo]bj/
+artifacts/
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Visual Studio Code
+.vscode/
+
+# Rider
+.idea/
+*.sln.iml
+
+# NuGet
+packages/
+*.nupkg
+project.lock.json
+project.fragment.lock.json
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# Publish output
+publish/
+*.Publish.xml
+
+# Test results
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+# Dotnet CLI
+project.assets.json
+.nuget/
+*.dotnetlocal
+
+# Rider / ReSharper caches and temp files
+_ReSharper*/
+*.DotSettings.user
+
+# MonoDevelop / Visual Studio for Mac
+*.userprefs
+
+# Database files
+*.mdf
+*.ldf
+*.sqlite
+*.db
+
+# Sensitive or local configuration files
+appsettings.Development.json
+local.settings.json
+secrets.json
+
+# Logs and temporary files
+*.log
+tmp/
+temp/
+
+# OS generated files
+.DS_Store
+Thumbs.db
